@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ideas Lost &amp; Found</title>
+<meta name="description" content="A box of education ideas that never quite arrived as dreamed. Draw a card, read the diary, answer a prompt, and leave your own version behind.">
+<meta property="og:title" content="Ideas Lost &amp; Found">
+<meta property="og:description" content="A box of education ideas that never quite arrived as dreamed. If found, please read, wonder, and pass it on.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#211e1b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23211e1b'/%3E%3Cpath d='M10 20a6 6 0 0 1 6-6h12l5 6h15a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z' fill='%23d3b39f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1b1815; --ink:#211e1b; --cream:#fcf4ea; --paper:#fcf4ea;
+  --peach:#f5c49c; --folder:#d3b39f; --muted:#bdb1a6; --line:rgba(252,244,234,.18);
+  --serif:"Old Standard TT","Libre Bodoni",Georgia,"Times New Roman",serif;
+  --type:"Courier Prime","Courier New",Courier,monospace;
+}
+*{box-sizing:border-box}
+:root{--cw:min(78vw,340px)}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;color:var(--cream);font:400 1.05rem/1.55 var(--serif);
+  background:radial-gradient(120% 80% at 50% -10%,#2d2622 0%,#1b1815 55%,#141110 100%) fixed}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.15;margin:0}
+p{margin:0 0 .8em}
+a{color:var(--peach)}
+button{font-family:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--peach);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;background:var(--peach);color:var(--ink);padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+
+/* buttons */
+.btn{font:700 1rem/1.1 var(--serif);letter-spacing:.02em;background:var(--peach);color:var(--ink);border:2px solid var(--peach);
+  border-radius:999px;padding:.8em 1.5em;cursor:pointer;min-height:44px;transition:transform .15s,background .15s,border-color .15s,color .15s}
+.btn:hover{transform:translateY(-1px);background:#f9d5b8;border-color:#f9d5b8}
+.btn.ghost{background:transparent;color:var(--cream);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--peach);color:var(--peach);background:transparent}
+.btn.sm{font-size:.92rem;padding:.6em 1.1em;min-height:40px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.row.center{justify-content:center}
+.link{background:none;border:0;color:var(--peach);text-decoration:underline;cursor:pointer;font:inherit;padding:4px 0}
+.muted{color:var(--muted)}
+.lede{color:var(--muted);max-width:44ch}
+
+/* screens */
+.screen{min-height:100vh;min-height:100dvh}
+.center-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 16px 40px;text-align:center}
+.hint{color:var(--muted);font-size:.95rem;margin:0}
+
+/* cards */
+.card3d{position:relative;display:block;width:var(--cw);aspect-ratio:1200/1950;padding:0;border:0;background:none;
+  perspective:1600px;cursor:pointer;-webkit-tap-highlight-color:transparent;color:inherit;font:inherit;transition:transform .25s}
+.card3d:hover{transform:translateY(-4px)}
+.card3d .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.22,.72,.18,1)}
+.card3d.flipped .inner{transform:rotateY(180deg)}
+.card3d .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4.2% / 2.6%;overflow:hidden;
+  background:#fcf4ea;box-shadow:0 22px 44px -14px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.05)}
+.card3d .face.back{transform:rotateY(180deg)}
+.card3d img{display:block;width:100%;height:100%;object-fit:cover}
+.card3d:focus-visible{outline:none}
+.card3d:focus-visible .face{outline:3px solid var(--peach);outline-offset:4px}
+.deal{animation:deal .65s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes deal{from{opacity:0;transform:translateY(70px) rotate(-4deg) scale(.9)}to{opacity:1;transform:none}}
+.cover-card{--cw:min(78vw,calc((100vh - 230px)*.6154),400px)}
+@supports (height:100dvh){.cover-card{--cw:min(78vw,calc((100dvh - 230px)*.6154),400px)}}
+.screen .cover-card{animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.screen .cover-card:hover{animation-play-state:paused}
+dialog .cover-card{--cw:min(70vw,300px)}
+
+/* deck of card backs */
+.fan{--fw:min(42vw,170px);position:relative;width:calc(var(--fw)*2);height:calc(var(--fw)*1.9);margin:8px auto 4px}
+.cardback{position:absolute;left:50%;bottom:0;width:var(--fw);aspect-ratio:1200/1950;transform-origin:50% 120%;
+  transform:translateX(-50%) rotate(calc(var(--a)*1deg));border-radius:4.2% / 2.6%;background:linear-gradient(160deg,#2f2925,#221e1b);
+  border:1px solid rgba(245,196,156,.4);box-shadow:0 12px 28px -10px rgba(0,0,0,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  color:var(--folder);font:700 .62rem/1.2 var(--serif);letter-spacing:.16em;text-align:center;transition:transform .3s}
+.cardback::before{content:"";position:absolute;inset:6px;border:1px solid rgba(211,179,159,.3);border-radius:3.4% / 2.2%}
+.cardback svg{width:46%;height:auto}
+.fan.shuffling .cardback{animation:shuf .5s ease-in-out}
+.fan.shuffling .cardback:nth-child(even){animation-direction:reverse}
+@keyframes shuf{0%{transform:translateX(-50%) rotate(calc(var(--a)*1deg))}40%{transform:translateX(calc(-50% + var(--a)*4px)) rotate(calc(var(--a)*-1deg))}100%{transform:translateX(-50%) rotate(calc(var(--a)*1deg))}}
+
+/* game chrome */
+.top{position:sticky;top:0;z-index:20;background:rgba(27,24,21,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;max-width:1100px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.05em;font-size:.95rem}
+.brand svg{width:26px;height:auto}
+.menu{display:flex;gap:4px}
+.menu button{background:none;border:0;color:var(--muted);font-size:.85rem;padding:8px 8px;cursor:pointer;border-radius:8px}
+.menu button:hover{color:var(--peach)}
+.tabs{display:flex;gap:4px;padding:0 10px 8px;max-width:1100px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 1 0;min-width:54px;display:flex;flex-direction:column;align-items:center;gap:1px;background:transparent;border:1px solid transparent;color:var(--muted);
+  border-radius:10px;padding:7px 6px;font-size:.82rem;cursor:pointer;position:relative;white-space:nowrap}
+.tab:hover{color:var(--cream)}
+.tab[aria-current="step"]{background:rgba(245,196,156,.12);border-color:rgba(245,196,156,.45);color:var(--peach);font-weight:700}
+.tab small{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.tab .tick{position:absolute;top:3px;right:6px;font-size:.7rem;color:#9ed39c;font-weight:700}
+.ctx-wrap{max-width:1100px;margin:0 auto;padding:0 14px 8px;font-size:.85rem}
+.ctx{background:none;border:0;color:var(--muted);cursor:pointer;display:inline-flex;gap:8px;align-items:center;padding:2px 0;font:inherit;font-size:.85rem}
+.ctx b{color:var(--cream)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+#stage{max-width:1100px;margin:0 auto;padding:22px 16px 70px;outline:none}
+.station{--cw:min(78vw,340px);display:grid;gap:26px;justify-items:center}
+.station.small{--cw:min(58vw,250px)}
+.panel{width:100%;max-width:520px}
+.sthead{text-align:center;display:grid;gap:8px;justify-items:center}
+.sthead h2,.panel h2{font-size:clamp(1.6rem,4.5vw,2.2rem)}
+.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--peach);font-weight:700;margin:0}
+@media (min-width:800px){
+  .station.two{grid-template-columns:auto minmax(320px,520px);justify-content:center;align-items:start;gap:60px}
+  .station{--cw:min(380px,46vw,calc((100vh - 250px)*.6154))}
+  .station.small{--cw:min(300px,38vw)}
+}
+@supports (height:100dvh){@media (min-width:800px){.station{--cw:min(380px,46vw,calc((100dvh - 250px)*.6154))}.station.small{--cw:min(300px,38vw)}}}
+.stack-col{display:grid;gap:14px;justify-items:center}
+.panel .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.panel .qbox{border-left:3px solid var(--peach);padding:2px 0 2px 16px;margin:4px 0 18px}
+.qlabel{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--peach);font-weight:700}
+.q{font-size:1.45rem;line-height:1.3;margin:.25em 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{background:transparent;border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:6px 14px;font-size:.88rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--peach);color:var(--ink);border-color:var(--peach);font-weight:700}
+details{margin:14px 0}
+summary{cursor:pointer;color:var(--peach);font-weight:700;padding:4px 0}
+.cardtext{margin-top:10px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);font-size:1rem}
+.cardtext h4{font-size:1.1rem;margin-bottom:8px}
+.cardtext p{margin:0 0 .7em}
+.cardtext .note{color:#e8b4a8;font-style:italic}
+.cardtext .stamp{font-family:var(--type);font-size:.85rem;color:var(--peach)}
+.cardtext[data-flipped="false"] .t-back,.cardtext[data-flipped="true"] .t-front{display:none}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+
+/* category chooser */
+.cats{display:grid;grid-template-columns:repeat(2,auto);gap:30px 34px;justify-content:center;margin:8px 0}
+@media (min-width:700px){.cats{grid-template-columns:repeat(4,auto)}}
+.catbtn{--sw:min(34vw,150px);background:none;border:0;color:var(--cream);cursor:pointer;display:grid;gap:12px;justify-items:center;padding:6px}
+.catbtn .stk{position:relative;width:var(--sw);aspect-ratio:1200/1950;transition:transform .2s}
+.catbtn:hover .stk{transform:translateY(-5px)}
+.catbtn .stk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:4.2% / 2.6%;box-shadow:0 8px 18px -8px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.12)}
+.catbtn .stk img:nth-child(1){transform:translate(10px,-10px)}
+.catbtn .stk img:nth-child(2){transform:translate(5px,-5px)}
+.catbtn .left{font-size:.82rem;color:var(--muted)}
+.wildstack{--sw:min(46vw,190px)}
+
+/* paper surfaces */
+.paper{background:var(--paper);color:var(--ink);border-radius:10px;padding:22px 22px 26px;box-shadow:0 18px 40px -16px rgba(0,0,0,.65)}
+.paper h3{font-size:1.5rem;margin-bottom:2px}
+.paper .sub{color:#5d544c;font-size:.92rem;margin:0 0 6px}
+.paper label.f{display:block;font-weight:700;margin:18px 0 2px;font-size:.98rem;letter-spacing:.01em}
+.paper label.f i{font-weight:400;color:#6a6058}
+.paper textarea,.paper input[type=text]{display:block;width:100%;font:400 1.05rem/28px var(--serif);color:var(--ink);border:0;border-radius:0;padding:0 2px;resize:none;overflow:hidden}
+.paper textarea{min-height:56px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,rgba(33,30,27,.5) 27px,rgba(33,30,27,.5) 28px)}
+.paper input[type=text]{height:30px;background:none;border-bottom:1px solid rgba(33,30,27,.5)}
+.paper textarea:focus,.paper input[type=text]:focus{outline:2px solid rgba(160,90,40,.55);outline-offset:2px;background-color:rgba(245,196,156,.2)}
+.paper.slip textarea,.paper.slip input{font-family:var(--type);font-size:1rem}
+.paper.slip h3{font-family:var(--type);letter-spacing:.14em;text-transform:uppercase;font-size:1.2rem}
+.paper .field-extra{font-style:italic}
+.paper .actions{margin-top:22px}
+.err{color:#9b2d20;font-weight:700;min-height:1.3em;margin:8px 0 0;font-size:.95rem}
+.slip.tucking{animation:tuck .55s ease-in forwards}
+@keyframes tuck{to{transform:translateY(60px) scale(.94);opacity:0}}
+.lostcard h3{font-size:2.4rem;letter-spacing:.12em}
+.lostcard .sub{font-size:1rem}
+
+/* pocket under card */
+.pocketwrap{position:relative;width:var(--cw)}
+.pocket{position:relative;margin-top:-10px;background:linear-gradient(#e9dccb,#f4e9da);color:var(--ink);border-radius:0 0 14px 14px;padding:14px 14px 12px;text-align:center;font-size:.9rem;
+  font-weight:700;box-shadow:0 12px 24px -12px rgba(0,0,0,.7)}
+.pocket .peek{position:absolute;left:8%;right:8%;bottom:100%;height:0}
+.pocket .peek i{position:absolute;left:0;right:0;bottom:calc(var(--k)*6px - 6px);height:14px;background:#fffaf1;border-radius:5px 5px 0 0;border:1px solid rgba(33,30,27,.25);border-bottom:0;
+  transform:translateX(calc(var(--k)*2px))}
+.pocket span{display:block;font-weight:400;font-size:.8rem;color:#6a6058}
+
+/* lists */
+.layers{margin-top:26px;display:grid;gap:12px}
+.layer{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.03)}
+.layer time{font-size:.78rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.layer p{margin:.3em 0 .5em;white-space:pre-wrap}
+.layer .row{gap:8px}
+.cb{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+.cb input{width:20px;height:20px;margin-top:3px;accent-color:#8a4b22;flex:none}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin-bottom:16px}
+.seg button{background:none;border:0;color:var(--muted);padding:8px 20px;border-radius:999px;cursor:pointer;font-size:.95rem}
+.seg button[aria-pressed="true"]{background:var(--peach);color:var(--ink);font-weight:700}
+.logwrap{width:100%;max-width:680px;display:grid;justify-items:center}
+.logwrap .paper{width:100%}
+.take{width:100%;max-width:680px;margin-top:28px;padding:22px;border:1px dashed rgba(245,196,156,.5);border-radius:14px;display:grid;gap:14px}
+.take h3{font-size:1.4rem}
+
+/* dialogs */
+dialog{background:#25201d;color:var(--cream);border:1px solid var(--line);border-radius:16px;padding:0;width:min(760px,94vw);max-height:90vh;max-height:90dvh;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(10,8,6,.75);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.dlg-head h2{font-size:1.35rem}
+.dlg-body{padding:20px;overflow:auto}
+.dlg-body h3{font-size:1.1rem;margin:22px 0 6px;color:var(--peach)}
+.dlg-body ul{padding-left:1.2em;margin:.3em 0}
+.dlg-body li{margin:.4em 0}
+.dlg-body .src li{font-size:.95rem;word-break:break-word}
+.logitem pre{white-space:pre-wrap;font:400 .9rem/1.5 var(--type);background:rgba(0,0,0,.25);padding:12px;border-radius:8px;overflow:auto}
+.x{background:none;border:1px solid var(--line);color:var(--cream);border-radius:999px;width:38px;height:38px;font-size:1.2rem;cursor:pointer}
+.center-dlg{width:min(420px,92vw)}
+.center-dlg .dlg-body{display:grid;gap:16px}
+
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);background:var(--peach);color:var(--ink);padding:12px 20px;border-radius:999px;font-weight:700;
+  opacity:0;pointer-events:none;transition:.3s;z-index:90;max-width:92vw;text-align:center;font-size:.95rem}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+footer.foot{max-width:1100px;margin:0 auto;padding:10px 16px 40px;color:var(--muted);font-size:.82rem;text-align:center}
+.warn{background:rgba(229,143,143,.12);border:1px solid rgba(229,143,143,.5);color:#f1c1c1;border-radius:10px;padding:10px 14px;font-size:.9rem;margin:0 0 14px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* print */
+#printArea{display:none}
+@media print{
+  body>*:not(#printArea){display:none!important}
+  body{background:#fff!important;color:#000}
+  #printArea{display:block}
+  .psheet{page-break-after:always;color:#000;font-family:var(--serif);padding:8mm 4mm}
+  .psheet:last-child{page-break-after:auto}
+  .psheet h1{font-size:28pt;margin:0 0 6mm}
+  .psheet .pl{font-size:10pt;letter-spacing:.06em;text-transform:uppercase;margin:6mm 0 1mm}
+  .psheet .pv{font-size:12pt;white-space:pre-wrap;border-bottom:1px solid #000;min-height:9mm;padding-bottom:1mm}
+  .psheet .pq{font-size:11pt;margin:1mm 0 2mm}
+  .psheet img{width:100%;height:auto;display:block}
+  .psheet.img{padding:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the game</a>
+<noscript><p style="padding:24px;font-size:1.1rem">Ideas Lost &amp; Found is an interactive card box and needs JavaScript to run. Please turn it on and reload.</p></noscript>
+
+<!-- 1. THE LID -->
+<main id="cover" class="screen center-screen">
+  <h1 class="sr-only">Ideas Lost &amp; Found</h1>
+  <div id="coverCard"></div>
+  <p class="hint">Tap the card to turn it over.</p>
+  <button class="btn" id="openBox" type="button">Open the box</button>
+</main>
+
+<!-- 2. THE INSTRUCTION CARD -->
+<main id="howScreen" class="screen center-screen" hidden>
+  <h1 class="sr-only">How to use this box</h1>
+  <p class="eyebrow">First, the instruction card</p>
+  <div id="howCard"></div>
+  <p class="hint">Tap the card to turn it over.</p>
+  <div class="row center">
+    <button class="btn" id="startPlay" type="button">Start playing</button>
+  </div>
+  <details style="max-width:520px;text-align:left">
+    <summary>Read the instructions as text</summary>
+    <div id="howText" class="cardtext"></div>
+  </details>
+</main>
+
+<!-- 3. THE TABLE -->
+<div id="game" class="screen" hidden>
+  <header class="top">
+    <h1 class="sr-only">Ideas Lost &amp; Found</h1>
+    <div class="bar">
+      <div class="brand" aria-label="Ideas Lost and Found">
+        <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M8 22a10 10 0 0 1 10-10h26l9 11h49a10 10 0 0 1 10 10v43a10 10 0 0 1-10 10H18A10 10 0 0 1 8 76z" fill="#d3b39f"/></svg>
+        <span>Ideas Lost &amp; Found</span>
+      </div>
+      <div class="menu">
+        <button type="button" id="mHow">How to play</button>
+        <button type="button" id="mLid">The lid</button>
+        <button type="button" id="mLogs">My logs</button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Steps of the game"></nav>
+    <div class="ctx-wrap" id="context"></div>
+  </header>
+  <main id="stage" tabindex="-1"></main>
+  <footer class="foot" id="foot"></footer>
+</div>
+
+<!-- dialogs -->
+<dialog id="dlgHow" aria-labelledby="dlgHowT">
+  <div class="dlg-head"><h2 id="dlgHowT">How to play</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="dlg-body"><div class="stack-col"><div id="howCard2"></div><p class="hint">Tap the card to turn it over.</p></div><div id="howText2" class="cardtext" style="margin-top:16px"></div></div>
+</dialog>
+<dialog id="dlgLid" aria-labelledby="dlgLidT">
+  <div class="dlg-head"><h2 id="dlgLidT">In the lid</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="dlg-body" id="lidBody"></div>
+</dialog>
+<dialog id="dlgLogs" aria-labelledby="dlgLogsT">
+  <div class="dlg-head"><h2 id="dlgLogsT">My logs</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="dlg-body" id="logsBody"></div>
+</dialog>
+<dialog id="dlgConfirm" class="center-dlg" aria-labelledby="confirmMsg">
+  <div class="dlg-body"><p id="confirmMsg" style="margin:0"></p><div class="row"><button class="btn" id="confirmOk" type="button">Continue</button><button class="btn ghost" id="confirmNo" type="button">Cancel</button></div></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+/* replaceChildren that accepts arrays, nulls and false (like the h() helper) */
+(function(){ const rc = Element.prototype.replaceChildren; Element.prototype.replaceChildren = function(...k){ return rc.apply(this, k.flat(Infinity).filter(x => x != null && x !== false)); }; })();
+
+(() => {
+'use strict';
+
+/* ================= CONFIG (edit me) ================= */
+const CONFIG = {
+  // Optional: paste a Google Form (or similar) link here to let players share their V2 with you.
+  // Leave empty to hide the button. Everything else stays on the player's own device.
+  shareFormUrl: "",
+  credit: "© 2026 Sandeshi Bandaranayake. All rights reserved.",
+  about: "A project for a class on Critical Speculative Design for Anti-Racism.",
+  // Sources shown in "The lid". Plain HTML, edit freely.
+  sources: [
+    { idea: "The Floating University", items: [
+      'Jaschik, S. (2023, April 27). The Floating University. <i>Inside Higher Ed</i>. <a href="https://www.insidehighered.com/news/global/2023/04/27/unusual-study-abroad-experience-brought-500-students-all-over-world" target="_blank" rel="noopener">insidehighered.com</a>',
+      'Semester at Sea. (n.d.). <i>Our story</i>. <a href="https://semesteratsea.org/about/our-story" target="_blank" rel="noopener">semesteratsea.org/about/our-story</a>',
+      'Semester at Sea. (n.d.). <i>At the center of discovery: A historical look at Semester at Sea\u2019s floating campuses</i>. <a href="https://www.semesteratsea.org/at-the-center-of-discovery-a-historical-look-at-semester-at-seas-floating-campuses/" target="_blank" rel="noopener">semesteratsea.org</a>',
+      'Colorado State University. (n.d.). News on the Institute for Shipboard Education partnership (12\u201315 credits, 10+ destinations). <a href="https://source.colostate.edu/institute-for-shipboard-education-csu-extend-partnership-announce-engineering-program" target="_blank" rel="noopener">source.colostate.edu</a>'
+    ]},
+    { idea: "The Emergent Curriculum", items: [
+      'Personal communication (interview with Randall Bass).'
+    ]},
+    { idea: "The Udacity / San Jose State Pilot", items: [
+      'Hechinger Report. (n.d.). What we can learn from the Udacity/San Jose MOOC debacle. <a href="https://hechingerreport.org/what-we-can-learn-from-the-udacitysan-jose-mooc-debacle/" target="_blank" rel="noopener">hechingerreport.org</a>',
+      'Kolowich, S. (2013, July 19). San Jose State U. puts MOOC project with Udacity on hold. <i>The Chronicle of Higher Education</i>. <a href="https://www.chronicle.com/article/san-jose-state-u-puts-mooc-project-with-udacity-on-hold/" target="_blank" rel="noopener">chronicle.com</a>',
+      'Westervelt, E. (2013, December 31). The online education revolution drifts off course. <i>NPR</i>. <a href="https://www.npr.org/2013/12/31/258420151/the-online-education-revolution-drifts-off-course" target="_blank" rel="noopener">npr.org</a>'
+    ]},
+    { idea: "Learning Designer Simulation", items: [
+      'Personal communication (interview; name pending permissions).'
+    ]}
+  ]
+};
+
+/* ================= DATA ================= */
+const IMG = n => 'cards/' + String(n).padStart(2,'0') + '.webp';
+
+const IDEAS = [
+  { id:'floating', title:'The Floating University', front:5, back:6, accent:'#d9b99a',
+    altF:'The Floating University, front of the card: the dream beside what sailed.',
+    altB:'Back of the card: the originator\u2019s diary of James E. Lough, with a Fell through stamp.',
+    v2extra:null,
+    fHTML:'<h4>The Floating University</h4><p><b>The Dream:</b> A full year of college, done on a ship that circles the globe. Classes at sea, the world as the campus, students learning to \u201cthink in world terms.\u201d</p><p><b>What Sailed:</b> September 1926. 504 students from 143 colleges, 63 faculty and staff, 7\u00bd months, 41,000 miles, 35 countries, 90+ cities.</p>',
+    bHTML:'<h4>Originator\u2019s Diary \u2014 James E. Lough</h4><p><b>1925.</b> The pamphlets have gone out. A year of credit earned at sea, 73 subjects, and the whole world for a lecture hall. I want them to learn from places, not only from pages.</p><p><b>Late 1925.</b> New York University has stepped back. Enrollments are short of what we hoped. If I wait for one institution to believe in it, we will never leave the pier.</p><p><b>1926.</b> We sailed from Hoboken. Flags from stem to stern, thousands on the pier.</p><p><b>1927.</b> Tokyo\u2026 Some of the students went too far. A hotel suite, a statue taken from a temple, a fight with the police. Newspapers only talk of the drinking and the romances.</p><p><b>Late 1927.</b> NYU says only credit from an approved classroom counts. That experience is not knowledge. I find I no longer have a position there.</p><p class="stamp">[Stamp: Fell through]</p><p class="note">A modern version of the idea exists now: Semester at Sea in conjunction with the Colorado State University. Voyages last a semester and students visit 10+ destinations for 12-15 credits.</p>' },
+  { id:'emergent', title:'The Emergent Curriculum', front:7, back:8, accent:'#7bd7dc',
+    altF:'The Emergent Curriculum, front of the card: the dream beside what exists.',
+    altB:'Back of the card: the originator\u2019s diary of Randall Bass, with an In Progress? stamp.',
+    v2extra:'Who would need to value what, for this to work?',
+    fHTML:'<h4>The Emergent Curriculum</h4><p><b>The Dream:</b> A curriculum that grows from the people that pass through it. After a foundation built to spark curiosity about big, complex challenges, students decide where they want to go next and what they need to learn. Students steer, faculty mentors guide.</p><p><b>What exists:</b> Curricula settled by faculty 12-18 months in advance, with students fitting into what\u2019s already built.</p>',
+    bHTML:'<h4>Originator\u2019s Diary \u2014 Randall Bass</h4><p>I have long believed that there was another way to think about the relationship between student learning and the curriculum. Faculty\u2019s idea of the curriculum is always trailing where the field is. A curriculum that listened would stay current, and students would feel a different kind of power over their own path.</p><p>But it hasn\u2019t happened yet. What\u2019s getting in the way, you may ask. Everything! It breaks what most people believe a curriculum is: that the faculty know what students are supposed to learn. It needs systems that can bend, and we have been moving the other way, asking faculty to settle the curriculum earlier and earlier. For it to work, more people would have to value students\u2019 curiosity over predictability and stability.</p><p>Maybe someday AI might make it possible. However, there are many hurdles to clear before that.</p><p class="stamp">[Stamp: In Progress?]</p>' },
+  { id:'udacity', title:'The Udacity / San Jose State Pilot', front:9, back:10, accent:'#a39be8',
+    altF:'The Udacity and San Jose State pilot, front of the card: the dream beside what ran.',
+    altB:'Back of the card: the originators\u2019 diary of the composite team, with a Fell through stamp.',
+    v2extra:'Who should test a new idea first, and who decides?',
+    fHTML:'<h4>The Udacity / San Jose State Pilot</h4><p><b>The Dream:</b> College for anyone. High-quality online courses for credit, open to everyone, at a fraction of the cost.</p><p><b>What Ran:</b> Three courses in remedial and entry-level math and statistics, about 100 students each, $150 per course. Paused after six months.</p>',
+    bHTML:'<h4>Originators\u2019 Diary \u2014 The Composite Team</h4><p><b>January 2013.</b> We will start small, with three courses, a hundred students each, half from San Jose State and half from nearby community colleges and charter schools.</p><p><b>Spring 2013.</b> Students joined from everywhere. Many of the San Jose State students had failed remedial math once. Many of the others were still in high school.</p><p><b>July 2013.</b> The exam results are in, and they\u2019re bad. The newspapers are calling it a failure. We keep saying the students were different. Most of them weren\u2019t even regular San Jose State students.</p><p><b>Summer 2013.</b> Better numbers this time. But the comparison is slippery: the summer courses were open to anyone and half of the students already had degrees.</p><p><b>Late 2013.</b> The university is scaling back and taking more control of the courses. I keep asking whether we measured the right thing.</p><p class="note">In Nov 2013, Udacity\u2019s founder told a magazine the courses were a \u201clousy product\u201d for underprepared college students. The company then turned toward vocational education.</p><p class="stamp">[Stamp: Fell through]</p>' },
+  { id:'simulation', title:'Learning Designer Simulation', front:11, back:12, accent:'#4f84c4',
+    altF:'Learning Designer Simulation, front of the card: the dream beside what ran.',
+    altB:'Back of the card: the originators\u2019 diary (name pending permissions), with a Try again? stamp.',
+    v2extra:'What would you define first, so you could change the technology later?',
+    fHTML:'<h4>Learning Designer Simulation</h4><p><b>The Dream:</b> An online simulation platform where new learning designers experience a designer\u2019s choices and challenges inside a complex university, then see the consequences of their actions.</p><p><b>What Ran:</b> Working components moved onto standalone systems on university infrastructure, with the handoffs between simulation beats done manually by hand.</p>',
+    bHTML:'<h4>Originators\u2019 Diary (Name Pending Permissions)</h4><p>I aligned the simulation beats to the course learning outcomes. The interactive beats, AI integration, scoring, script drafting, and curriculum alignment all worked. Building and testing the security middleware went over the project\u2019s build budget. I moved the working components to standalone systems on university infrastructure and handled the handoffs between simulation beats manually.</p><p>In retrospective, I realize I framed the challenge in technology-neutral terms and defined student outcomes and experience up front, so changing the delivery method was easier.</p><p>Lesson learned. I now do more research on the tech stack and estimate higher testing overhead before I commit to a build.</p><p class="stamp">[Stamp: Try again?]</p>' }
+];
+
+const CATS = {
+  spark:{ name:'Spark', sub:'Find a similar idea', cards:[
+    {f:13,b:14,q:'What\u2019s something you wished existed when you were learning?'},
+    {f:15,b:16,q:'Imagine this idea 100 years ago, or 100 years from now. What changes?'},
+    {f:17,b:18,q:'What\u2019s a problem you\u2019ve wanted to fix but thought was too big or silly?'} ]},
+  start:{ name:'Start', sub:'How do you begin?', cards:[
+    {f:19,b:20,q:'What\u2019s the smallest version you could try this week?'},
+    {f:21,b:22,q:'What would you need to find out before you built anything?'},
+    {f:23,b:24,q:'Write the first sentence of your pitch. What do you leave out?'} ]},
+  challenge:{ name:'Challenge', sub:'Question the design', cards:[
+    {f:25,b:26,q:'Who is this idea designed for? Who is left out?'},
+    {f:27,b:28,q:'What\u2019s the strongest argument against it?'},
+    {f:29,b:30,q:'If it fails, who pays the price?'} ]},
+  feasible:{ name:'Feasible', sub:'What makes it possible?', cards:[
+    {f:31,b:32,q:'What would this need: money, time, trust, permission, or something else?'},
+    {f:33,b:34,q:'Who has to say yes?'},
+    {f:35,b:36,q:'What would you cut to make it work, and what is nonnegotiable?'} ]},
+  wild:{ name:'Wild card', sub:'A twist', cards:[
+    {f:37,b:38,q:'Make the idea bigger and sillier. What\u2019s the V0?'},
+    {f:39,b:40,q:'Rename it so a ten-year-old would want to try it.'},
+    {f:41,b:42,q:'What would this idea look like as a building, a song, or a meal?'} ]}
+};
+const PROMPT_CATS = ['spark','start','challenge','feasible'];
+const KINDS = [['spark','Spark'],['start','Start'],['challenge','Challenge'],['feasible','Feasible'],['wild','Wild']];
+
+const HOW_STEPS = [
+  'Draw an idea card. The front shows the dream beside what actually happened. Turn it over for the diary, the stamp, and the margin notes.',
+  'Take a Finder\u2019s Log. Write the card\u2019s name at the top.',
+  'Choose a prompt card. Pick a category that sounds interesting, or draw one at random for a challenge.',
+  'Answer the question in your log. A line is enough.',
+  'Draw a wild card whenever you want a twist, or when you\u2019re stuck. Write down what you did.',
+  'Write your V2 on a slip from the pocket and tuck it behind the others. Your version stays in the box.',
+  'Add a lost idea to the blank LOST card, if you have one.',
+  'Flip your log over and write what you\u2019re taking with you: an idea, a piece of one, and a lesson.',
+  'Take your log. Leave the cards.'
+];
+const HOW_NOTES = [
+  'The diaries in this box are reconstructed. They are written from interviews, archives, and public records, and they are not real diary entries.',
+  'Where an idea came from a living person, they approved how it appears here.',
+  'Sources for each card are in the lid.'
+];
+const howHTML = () =>
+  '<h4>Instructions: How to use this box</h4><ol>' + HOW_STEPS.map(s=>'<li>'+s+'</li>').join('') + '</ol>' +
+  '<h4 style="margin-top:14px">A note on the voices</h4><ul>' + HOW_NOTES.map(s=>'<li>'+s+'</li>').join('') + '</ul>';
+
+/* ================= helpers ================= */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const h = (tag, attrs, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'html') el.innerHTML = v;
+    else if (k === 'dataset') Object.assign(el.dataset, v);
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat(Infinity)) { if (kid == null || kid === false) continue; el.append(kid.nodeType ? kid : document.createTextNode(kid)); }
+  return el;
+};
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmtDate = t => new Date(t).toLocaleDateString(undefined, {year:'numeric', month:'long', day:'numeric'});
+const ideaById = id => IDEAS.find(i => i.id === id);
+const folderSVG = '<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M8 22a10 10 0 0 1 10-10h26l9 11h49a10 10 0 0 1 10 10v43a10 10 0 0 1-10 10H18A10 10 0 0 1 8 76z" fill="#d3b39f"/></svg>';
+
+/* ================= state ================= */
+const KEY = 'ilf.v1';
+let storageOK = true;
+try { localStorage.setItem('ilf.t','1'); localStorage.removeItem('ilf.t'); } catch (e) { storageOK = false; }
+const newRound = () => ({ id:uid(), started:Date.now(), ideaId:null, name:'', draws:[], used:{}, keep:'', lesson:'', who:'', step:'', lost:'',
+  kindsOverride:{}, tucked:false, lostLeft:false, v2:{keep:'',change:'',true_:'',extra:'',version:'',initials:''} });
+let S = { round:newRound(), box:{v2:[], lost:[]}, logs:[], seenHow:false };
+try { const raw = storageOK && localStorage.getItem(KEY); if (raw) { const p = JSON.parse(raw); S = Object.assign(S, p); S.round = Object.assign(newRound(), p.round || {}); } } catch (e) {}
+let saveT;
+const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { if (storageOK) localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { storageOK = false; } }, 200); };
+
+const ui = { tab:'idea', ideaFlipped:false, activePrompt:null, activeWild:null, chooser:false, logSide:'front', justDrew:false };
+
+/* ================= small UI pieces ================= */
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3200); }
+
+function askConfirm(msg, ok='Continue') {
+  return new Promise(res => {
+    const dlg = $('#dlgConfirm'); $('#confirmMsg').textContent = msg; $('#confirmOk').textContent = ok;
+    let settled = false; const done = v => { if (settled) return; settled = true; dlg.close(); res(v); };
+    $('#confirmOk').onclick = () => done(true); $('#confirmNo').onclick = () => done(false);
+    dlg.addEventListener('close', () => done(false), {once:true});
+    dlg.showModal();
+  });
+}
+
+function flipCard({front, back, altF, altB, flipped=false, onFlip, extraClass=''}) {
+  const fImg = h('img', {src:front, alt:altF, decoding:'async'});
+  const bImg = h('img', {src:back, alt:altB, decoding:'async'});
+  const fFace = h('span', {class:'face front'}, fImg);
+  const bFace = h('span', {class:'face back'}, bImg);
+  const btn = h('button', {class:'card3d ' + extraClass, type:'button'}, h('span', {class:'inner'}, fFace, bFace));
+  const sync = () => {
+    const f = btn.classList.contains('flipped');
+    fFace.setAttribute('aria-hidden', f ? 'true' : 'false'); bFace.setAttribute('aria-hidden', f ? 'false' : 'true');
+    btn.setAttribute('aria-label', (f ? altB : altF) + ' Press to turn the card over.');
+  };
+  if (flipped) btn.classList.add('flipped');
+  sync();
+  btn.addEventListener('click', () => { const f = btn.classList.toggle('flipped'); sync(); onFlip && onFlip(f); });
+  btn.flip = () => btn.click();
+  return btn;
+}
+
+function autosize(el) { el.style.height = 'auto'; el.style.height = Math.max(el.scrollHeight, parseInt(el.dataset.min || '56', 10)) + 'px'; }
+function afterRender(root) { requestAnimationFrame(() => $$('.paper textarea', root).forEach(autosize)); }
+
+function field(label, value, onInput, opts={}) {
+  const rows = opts.rows || 2;
+  const id = 'f' + uid();
+  const ta = h('textarea', {id, rows:String(rows), 'data-min':String(rows * 28), placeholder:opts.ph || ''});
+  ta.value = value || '';
+  ta.addEventListener('input', () => { onInput(ta.value); autosize(ta); save(); });
+  return h('div', {}, label ? h('label', {class:'f', for:id, html:label}) : null, ta);
+}
+function line(label, value, onInput, opts={}) {
+  const id = 'f' + uid();
+  const inp = h('input', {type:'text', id, autocomplete:'off', placeholder:opts.ph || ''});
+  inp.value = value || '';
+  inp.addEventListener('input', () => { onInput(inp.value); save(); });
+  return h('div', {}, h('label', {class:'f', for:id, html:label}), inp);
+}
+
+/* ================= round helpers ================= */
+const R = () => S.round;
+const promptsOf = r => r.draws.filter(d => d.kind === 'prompt');
+const wildsOf = r => r.draws.filter(d => d.kind === 'wild');
+const roundHasContent = r => r.draws.some(d => (d.answer || '').trim()) || [r.keep, r.lesson, r.who, r.step, r.lost].some(x => (x || '').trim());
+function kindChecked(r, k) {
+  if (k in r.kindsOverride) return !!r.kindsOverride[k];
+  return r.draws.some(d => d.cat === k);
+}
+function archiveRound() {
+  const r = S.round;
+  if (r.ideaId || roundHasContent(r)) { r.ended = Date.now(); S.logs.unshift(r); S.logs = S.logs.slice(0, 40); }
+  S.round = newRound();
+  Object.assign(ui, {ideaFlipped:false, activePrompt:null, activeWild:null, chooser:false, logSide:'front'});
+  save();
+}
+function isDone(tab) {
+  const r = R();
+  switch (tab) {
+    case 'idea': return !!r.ideaId;
+    case 'prompt': return promptsOf(r).some(d => (d.answer || '').trim());
+    case 'wild': return wildsOf(r).length > 0;
+    case 'v2': return !!r.tucked;
+    case 'lost': return !!r.lostLeft;
+    case 'log': return [r.keep, r.lesson, r.who, r.step].some(x => (x || '').trim());
+  }
+  return false;
+}
+
+/* ================= text export ================= */
+function logText(r) {
+  const idea = ideaById(r.ideaId), L = [];
+  L.push('FINDER\u2019S LOG \u2014 Ideas Lost & Found', fmtDate(r.started));
+  if ((r.name || '').trim()) L.push('Name or initials: ' + r.name.trim());
+  L.push('', 'THE IDEA I DREW', 'Card: ' + (idea ? idea.title : '\u2014'));
+  const ps = promptsOf(r);
+  L.push('', 'THE PROMPT I DREW');
+  if (!ps.length) L.push('\u2014');
+  ps.forEach(d => { const c = CATS[d.cat]; L.push(c.name + ' (' + c.sub + '): ' + c.cards[d.n].q, 'My answer: ' + ((d.answer || '').trim() || '\u2014'), ''); });
+  const ws = wildsOf(r);
+  L.push('WILD CARD? ' + (ws.length ? 'Yes' : 'No'));
+  ws.forEach(d => L.push('Which one: ' + CATS.wild.cards[d.n].q, 'What I did: ' + ((d.answer || '').trim() || '\u2014'), ''));
+  L.push('', 'AN IDEA (or a piece of one) I want to keep:', (r.keep || '').trim() || '\u2014',
+    '', 'A LESSON about what makes ideas possible:', (r.lesson || '').trim() || '\u2014',
+    '', 'WHO would I need on my side?', (r.who || '').trim() || '\u2014',
+    '', 'WHAT IS THE FIRST SMALL STEP I COULD TAKE?', (r.step || '').trim() || '\u2014',
+    '', 'KINDS OF THINKING I\u2019VE TRIED: ' + (KINDS.filter(([k]) => kindChecked(r, k)).map(([, n]) => n).join(', ') || '\u2014'),
+    '', 'An idea of my own that got lost: ' + ((r.lost || '').trim() || '\u2014'));
+  const url = /^https?:/.test(location.protocol) ? location.origin + location.pathname : '';
+  L.push('', '\u2014', 'Ideas Lost & Found. ' + CONFIG.credit + (url ? ' ' + url : ''));
+  return L.join('\n');
+}
+function downloadText(r) {
+  const idea = ideaById(r.ideaId);
+  const name = 'finders-log' + (idea ? '-' + idea.id : '') + '-' + new Date(r.started).toISOString().slice(0, 10) + '.txt';
+  const blob = new Blob([logText(r)], {type:'text/plain;charset=utf-8'});
+  const a = h('a', {href:URL.createObjectURL(blob), download:name}); document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+async function copyText(txt, ok='Copied.') {
+  try { await navigator.clipboard.writeText(txt); toast(ok); }
+  catch (e) { const ta = h('textarea', {style:'position:fixed;opacity:0'}); ta.value = txt; document.body.append(ta); ta.select(); try { document.execCommand('copy'); toast(ok); } catch (_) { toast('Could not copy. Select the text and copy it by hand.'); } ta.remove(); }
+}
+function printLog(r) {
+  const idea = ideaById(r.ideaId), pa = $('#printArea'), ps = promptsOf(r), ws = wildsOf(r);
+  const blk = (label, val) => [h('div', {class:'pl'}, label), h('div', {class:'pv'}, (val || '').trim())];
+  const p1 = h('section', {class:'psheet'}, h('h1', {}, 'Finder\u2019s Log'),
+    blk('Name or initials', r.name), blk('The idea I drew', idea ? idea.title : ''),
+    ps.length ? ps.map(d => [h('div', {class:'pl'}, 'The prompt I drew \u2014 ' + CATS[d.cat].name), h('div', {class:'pq'}, CATS[d.cat].cards[d.n].q), h('div', {class:'pv'}, (d.answer || '').trim())]) : blk('The prompt I drew', ''),
+    h('div', {class:'pl'}, 'Wild card? ' + (ws.length ? 'Yes' : 'No')),
+    ws.map(d => [h('div', {class:'pq'}, CATS.wild.cards[d.n].q), h('div', {class:'pv'}, (d.answer || '').trim())]));
+  const p2 = h('section', {class:'psheet'}, h('h1', {}, 'Finder\u2019s Log'),
+    blk('An idea (or a piece of one) I want to keep', r.keep), blk('A lesson about what makes ideas possible', r.lesson),
+    blk('Who would I need on my side?', r.who), blk('What is the first small step I could take?', r.step),
+    h('div', {class:'pl'}, 'Kinds of thinking I\u2019ve tried'), h('div', {class:'pv'}, KINDS.map(([k, n]) => (kindChecked(r, k) ? '[x] ' : '[  ] ') + n).join('    ')),
+    blk('An idea of my own that got lost', r.lost));
+  pa.replaceChildren(p1, p2); setTimeout(() => window.print(), 60);
+}
+function printPaperLog() {
+  const pa = $('#printArea');
+  pa.replaceChildren(h('section', {class:'psheet img'}, h('img', {src:IMG(43), alt:''})), h('section', {class:'psheet img'}, h('img', {src:IMG(44), alt:''})));
+  const imgs = $$('img', pa); let n = imgs.length; const go = () => { if (--n <= 0) setTimeout(() => window.print(), 60); };
+  imgs.forEach(i => i.complete ? go() : (i.onload = i.onerror = go));
+}
+
+/* ================= tabs / context ================= */
+const TABS = [['idea','Idea','Draw'],['prompt','Prompt','Answer'],['wild','Wild','Optional'],['v2','V2','Slip'],['lost','Lost','Optional'],['log','Log','Take']];
+function renderTabs() {
+  const nav = $('#tabs'); nav.replaceChildren();
+  TABS.forEach(([id, label, small]) => {
+    const done = isDone(id);
+    const b = h('button', {class:'tab', type:'button', 'aria-current':ui.tab === id ? 'step' : null, onclick:() => go(id)},
+      done ? h('span', {class:'tick', 'aria-hidden':'true'}, '\u2713') : null, label, h('small', {}, small), done ? h('span', {class:'sr-only'}, ' (done)') : null);
+    nav.append(b);
+  });
+  const cur = $('.tab[aria-current]', nav); if (cur && cur.scrollIntoView) cur.scrollIntoView({block:'nearest', inline:'center'});
+}
+function renderContext() {
+  const c = $('#context'), idea = ideaById(R().ideaId);
+  c.replaceChildren(idea
+    ? h('button', {class:'ctx', type:'button', onclick:() => go('idea')}, h('span', {class:'dot', style:'background:' + idea.accent}), 'Your idea: ', h('b', {}, idea.title))
+    : h('span', {class:'ctx'}, h('span', {class:'dot', style:'background:#6b625a'}), 'No idea drawn yet'));
+}
+function go(tab, focus=true) {
+  ui.tab = tab; render(focus);
+  if (focus) window.scrollTo({top:0, behavior:reduceMotion ? 'auto' : 'smooth'});
+}
+function render(focus=false) {
+  renderTabs(); renderContext();
+  const stage = $('#stage'); stage.replaceChildren(STATIONS[ui.tab]());
+  afterRender(stage);
+  ui.justDrew = false;
+  $('#foot').replaceChildren(
+    h('p', {}, storageOK ? 'What you write stays in this browser unless you choose to share it.' : 'Your browser is blocking saved data, so what you write is lost when you close this tab. Use \u201cTake your log\u201d to keep it.'),
+    h('p', {}, CONFIG.credit));
+  if (focus) { const hd = $('#st-h'); if (hd) hd.focus({preventScroll:true}); }
+}
+
+/* ================= stations ================= */
+function needIdea(what) {
+  return h('section', {class:'station'}, h('div', {class:'sthead'}, h('h2', {id:'st-h', tabindex:'-1'}, 'Draw an idea first'),
+    h('p', {class:'lede'}, 'To ' + what + ', you need an idea card in your hand.'), h('button', {class:'btn', type:'button', onclick:() => go('idea')}, 'Go to the idea deck')));
+}
+const nextBtn = (label, tab) => h('button', {class:'btn', type:'button', onclick:() => go(tab)}, label + ' \u2192');
+
+/* ---- Idea ---- */
+function fan() {
+  const f = h('div', {class:'fan', 'aria-hidden':'true'});
+  [-14, -5, 5, 14].forEach(a => f.append(h('div', {class:'cardback', style:'--a:' + a, html:folderSVG + '<span>IDEAS<br>LOST &amp;<br>FOUND</span>'})));
+  return f;
+}
+async function setIdea(id) {
+  const r = R();
+  if (r.ideaId && r.ideaId !== id && roundHasContent(r)) {
+    const ok = await askConfirm('Start a new log with a different idea? Your current log stays saved under My logs.', 'Start a new log');
+    if (!ok) return;
+    archiveRound();
+  }
+  R().ideaId = id; ui.ideaFlipped = false; ui.justDrew = true; save(); render(true);
+}
+function drawIdea() {
+  const cur = R().ideaId, pool = IDEAS.filter(i => i.id !== cur);
+  const go_ = () => setIdea(pick(pool).id);
+  const f = $('.fan');
+  if (f && !reduceMotion) { f.classList.add('shuffling'); setTimeout(go_, 520); } else go_();
+}
+function stIdea() {
+  const r = R(), idea = ideaById(r.ideaId);
+  const chooser = () => h('details', {class:'choose'}, h('summary', {}, 'Or choose a card yourself'),
+    h('div', {class:'choices'}, IDEAS.map(i => h('button', {class:'chip', type:'button', 'aria-pressed':String(i.id === r.ideaId), onclick:() => setIdea(i.id)}, i.title))));
+  if (!idea) {
+    return h('section', {class:'station'},
+      h('div', {class:'sthead'}, h('p', {class:'eyebrow'}, 'Step 1'), h('h2', {id:'st-h', tabindex:'-1'}, 'Draw an idea card'),
+        h('p', {class:'lede'}, 'Four ideas that never quite arrived as dreamed. Each started out bigger than it ended up.')),
+      fan(), h('button', {class:'btn', type:'button', onclick:drawIdea}, 'Draw an idea card'), chooser());
+  }
+  const wrap = h('section', {class:'station two', 'data-flipped':String(ui.ideaFlipped)});
+  const text = h('div', {class:'cardtext', 'data-flipped':String(ui.ideaFlipped)}, h('div', {class:'t-front', html:idea.fHTML}), h('div', {class:'t-back', html:idea.bHTML}));
+  const turn = h('button', {class:'btn ghost sm', type:'button'}, ui.ideaFlipped ? 'Turn it back' : 'Turn it over');
+  const card = flipCard({front:IMG(idea.front), back:IMG(idea.back), altF:idea.altF, altB:idea.altB, flipped:ui.ideaFlipped, extraClass:ui.justDrew ? 'deal' : '',
+    onFlip:f => { ui.ideaFlipped = f; text.dataset.flipped = String(f); turn.textContent = f ? 'Turn it back' : 'Turn it over'; }});
+  turn.addEventListener('click', () => card.flip());
+  const panel = h('div', {class:'panel'},
+    h('p', {class:'eyebrow'}, 'Step 1 \u00b7 Your idea'), h('h2', {id:'st-h', tabindex:'-1'}, idea.title),
+    h('p', {class:'lede', style:'margin-top:10px'}, 'The front shows the dream beside what actually happened. Turn it over for the diary, the stamp, and the margin notes.'),
+    h('div', {class:'row'}, turn),
+    h('details', {}, h('summary', {}, 'Read this card as text'), text),
+    h('div', {class:'actions'}, nextBtn('Next: choose a prompt', 'prompt')),
+    h('div', {class:'actions', style:'margin-top:10px'}, h('button', {class:'btn ghost sm', type:'button', onclick:drawIdea}, 'Draw a different idea')),
+    chooser());
+  wrap.append(card, panel); return wrap;
+}
+
+/* ---- Prompt & Wild (shared) ---- */
+function drawFrom(cat, kind) {
+  const r = R(); r.used[cat] = r.used[cat] || [];
+  let avail = [0, 1, 2].filter(i => !r.used[cat].includes(i)), reshuffled = false;
+  if (!avail.length) { r.used[cat] = []; avail = [0, 1, 2]; reshuffled = true; }
+  const n = pick(avail); r.used[cat].push(n);
+  const d = {id:uid(), kind, cat, n, answer:'', flipped:false}; r.draws.push(d);
+  if (kind === 'prompt') ui.activePrompt = d.id; else ui.activeWild = d.id;
+  ui.chooser = false; ui.justDrew = true; save(); render(true);
+  if (reshuffled) toast('That was the last card in the stack, so it\u2019s been reshuffled.');
+}
+function catButton(cat, kind) {
+  const c = CATS[cat], left = 3 - (R().used[cat] || []).length;
+  const c0 = c.cards[0];
+  return h('button', {class:'catbtn' + (cat === 'wild' ? ' wildstack' : ''), type:'button', 'aria-label':'Draw a ' + c.name + ' card. ' + (left ? left + ' left.' : 'Reshuffles.'), onclick:() => drawFrom(cat, kind)},
+    h('span', {class:'stk', 'aria-hidden':'true'}, h('img', {src:IMG(c0.f), alt:''}), h('img', {src:IMG(c0.f), alt:''}), h('img', {src:IMG(c0.f), alt:''})),
+    h('span', {class:'left'}, left ? left + ' left' : 'Reshuffle'));
+}
+function drawnStation(kind) {
+  const r = R(), isP = kind === 'prompt';
+  const list = r.draws.filter(d => d.kind === kind);
+  const activeId = isP ? ui.activePrompt : ui.activeWild;
+  const d = list.find(x => x.id === activeId) || list[list.length - 1];
+  const idea = ideaById(r.ideaId);
+  const wrap = h('section', {class:'station two'});
+  const c = CATS[d.cat], q = c.cards[d.n].q;
+  const panel = h('div', {class:'panel'});
+  const build = () => {
+    const chips = list.length > 1 ? h('div', {class:'chips', role:'group', 'aria-label':'Cards you have drawn'}, list.map((x, i) =>
+      h('button', {class:'chip', type:'button', 'aria-pressed':String(x.id === d.id), onclick:() => { if (isP) ui.activePrompt = x.id; else ui.activeWild = x.id; render(); }}, (isP ? CATS[x.cat].name : 'Wild') + ' ' + (i + 1)))) : null;
+    const ans = h('div', {class:'paper', style:'margin-top:6px'}, field(isP ? 'My answer <i>(this goes in your Finder\u2019s Log)</i>' : 'What did I do?', d.answer, v => d.answer = v, {rows:4}));
+    panel.replaceChildren(...[
+      h('p', {class:'eyebrow'}, isP ? 'Steps 3 and 4 \u00b7 Your prompt' : 'Step 5 \u00b7 Your wild card'),
+      h('h2', {id:'st-h', tabindex:'-1'}, isP ? c.name : 'Wild card'),
+      isP ? h('p', {class:'muted', style:'margin:4px 0 14px'}, c.sub) : h('p', {class:'muted', style:'margin:4px 0 14px'}, 'A twist, for when you want one or you\u2019re stuck.'),
+      chips,
+      d.flipped
+        ? [h('div', {class:'qbox'}, h('div', {class:'qlabel'}, 'Your question'), h('p', {class:'q'}, q)), idea && isP ? h('p', {class:'hint', style:'margin:-8px 0 12px'}, 'About: ' + idea.title) : null, ans]
+        : h('p', {class:'lede'}, 'Tap the card to turn it over and see your question.'),
+      h('div', {class:'actions'},
+        isP ? [nextBtn('Next: wild card (optional)', 'wild'), h('button', {class:'btn ghost sm', type:'button', onclick:() => { ui.chooser = true; render(); }}, 'Draw another prompt')]
+            : [nextBtn('Next: write your V2', 'v2'), h('button', {class:'btn ghost sm', type:'button', onclick:() => drawFrom('wild', 'wild')}, 'Draw another wild card')])
+    ].flat(2).filter(Boolean));
+  };
+  const card = flipCard({front:IMG(c.cards[d.n].f), back:IMG(c.cards[d.n].b), altF:c.name + ' card, front. ' + c.sub + '.', altB:'Question side of the ' + c.name + ' card: ' + q, flipped:d.flipped,
+    extraClass:ui.justDrew ? 'deal' : '', onFlip:f => { d.flipped = f; save(); build(); afterRender(panel); }});
+  build(); wrap.append(card, panel); return wrap;
+}
+function stPrompt() {
+  const r = R(), list = promptsOf(r);
+  const active = list.find(x => x.id === ui.activePrompt) || list[list.length - 1];
+  if (active && !ui.chooser) return drawnStation('prompt');
+  const wrap = h('section', {class:'station'},
+    h('div', {class:'sthead'}, h('p', {class:'eyebrow'}, 'Steps 3 and 4'), h('h2', {id:'st-h', tabindex:'-1'}, 'Choose a prompt card'),
+      h('p', {class:'lede'}, 'Pick a kind of thinking that sounds interesting, or let the box choose for you.')),
+    !r.ideaId ? h('p', {class:'warn'}, 'Tip: draw an idea card first, so your answers have something to be about. ') : null,
+    h('div', {class:'cats'}, PROMPT_CATS.map(c => catButton(c, 'prompt'))),
+    h('div', {class:'row center'}, h('button', {class:'btn', type:'button', onclick:() => drawFrom(pick(PROMPT_CATS), 'prompt')}, 'Surprise me'),
+      active ? h('button', {class:'btn ghost', type:'button', onclick:() => { ui.chooser = false; render(); }}, 'Back to my card') : null,
+      !r.ideaId ? h('button', {class:'btn ghost', type:'button', onclick:() => go('idea')}, 'Draw an idea first') : null));
+  return wrap;
+}
+function skipBtn() { const b = nextBtn('Skip to V2', 'v2'); b.classList.add('ghost'); return b; }
+function stWild() {
+  const r = R(), list = wildsOf(r);
+  const active = list.find(x => x.id === ui.activeWild) || list[list.length - 1];
+  if (active) return drawnStation('wild');
+  return h('section', {class:'station'},
+    h('div', {class:'sthead'}, h('p', {class:'eyebrow'}, 'Step 5 \u00b7 Optional'), h('h2', {id:'st-h', tabindex:'-1'}, 'Draw a wild card'),
+      h('p', {class:'lede'}, 'Whenever you want a twist, or when you\u2019re stuck. Write down what you did.')),
+    h('div', {class:'cats', style:'grid-template-columns:auto'}, catButton('wild', 'wild')),
+    h('div', {class:'row center'}, h('button', {class:'btn', type:'button', onclick:() => drawFrom('wild', 'wild')}, 'Draw a wild card'), skipBtn()));
+}
+
+/* ---- V2 ---- */
+function stV2() {
+  const r = R(), idea = ideaById(r.ideaId);
+  if (!idea) return needIdea('write a V2');
+  const layers = S.box.v2.filter(x => x.ideaId === idea.id).sort((a, b) => b.t - a.t);
+  const v = r.v2;
+  const wrap = h('section', {class:'station two small'});
+  const card = flipCard({front:IMG(idea.front), back:IMG(idea.back), altF:idea.altF, altB:idea.altB, flipped:true, onFlip:() => {}});
+  const peek = h('div', {class:'peek', 'aria-hidden':'true'}, layers.slice(0, 5).map((_, i) => h('i', {style:'--k:' + (i + 1)})));
+  const pocket = h('div', {class:'pocket'}, peek, 'The pocket', h('span', {}, layers.length + (layers.length === 1 ? ' V2 slip' : ' V2 slips') + ' tucked in on this device'));
+  const left = h('div', {class:'stack-col'}, h('div', {class:'pocketwrap'}, card, pocket));
+  const err = h('p', {class:'err', role:'alert'});
+  const slip = h('div', {class:'paper slip'}, h('h3', {}, 'V2 slip'), h('p', {class:'sub'}, 'Card: ' + idea.title),
+    field('What would you keep from the original dream?', v.keep, x => v.keep = x),
+    field('What would you change to make it real today?', v.change, x => v.change = x),
+    field('What would have had to be true for it to survive?', v.true_, x => v.true_ = x),
+    idea.v2extra ? field('<span class="field-extra">' + idea.v2extra + '</span>', v.extra, x => v.extra = x) : null,
+    field('Your version (V2):', v.version, x => v.version = x, {rows:5}),
+    line('Date / initials <i>(optional)</i>', v.initials, x => v.initials = x),
+    err,
+    h('div', {class:'actions row'}, h('button', {class:'btn', type:'button', onclick:() => {
+      if (!(v.version || '').trim()) { err.textContent = 'Write your version first, even one line.'; return; }
+      S.box.v2.push({id:uid(), ideaId:idea.id, t:Date.now(), keep:v.keep, change:v.change, true_:v.true_, extra:v.extra, extraQ:idea.v2extra, version:v.version, initials:v.initials});
+      r.tucked = true; r.v2 = {keep:'', change:'', true_:'', extra:'', version:'', initials:''}; save();
+      slip.classList.add('tucking'); setTimeout(() => { render(); toast('Tucked into the box. Your version stays here.'); }, reduceMotion ? 0 : 520);
+    }}, 'Tuck it into the box'),
+    CONFIG.shareFormUrl ? h('a', {class:'btn ghost', href:CONFIG.shareFormUrl, target:'_blank', rel:'noopener'}, 'Share your V2 with the project \u2197') : null));
+  const layersEl = layers.length ? h('div', {class:'layers'}, h('h3', {style:'font-size:1.2rem'}, 'Layers in the box'), h('p', {class:'hint'}, 'Versions people have tucked in on this device, newest first.'),
+    layers.map(x => h('div', {class:'layer'}, h('time', {}, fmtDate(x.t) + (x.initials ? ' \u00b7 ' + x.initials : '')), h('p', {}, x.version),
+      h('div', {class:'row'}, h('button', {class:'btn ghost sm', type:'button', onclick:() => copyText(x.version, 'Copied your V2.')}, 'Copy'),
+        h('button', {class:'btn ghost sm', type:'button', onclick:async () => { if (await askConfirm('Remove this V2 from the box?', 'Remove')) { S.box.v2 = S.box.v2.filter(y => y.id !== x.id); save(); render(); } }}, 'Remove'))))) : null;
+  const panel = h('div', {class:'panel'}, h('p', {class:'eyebrow'}, 'Step 6'), h('h2', {id:'st-h', tabindex:'-1'}, 'Write your V2'),
+    h('p', {class:'lede', style:'margin:10px 0 16px'}, 'Write your version of the idea on a slip and tuck it behind the others. Your version stays in the box.'),
+    slip, layersEl, h('div', {class:'actions'}, nextBtn('Next: add a lost idea (optional)', 'lost')));
+  wrap.append(left, panel); return wrap;
+}
+
+/* ---- Lost ---- */
+const lostDraft = {a:'', b:'', c:'', d:''};
+function stLost() {
+  const r = R(), err = h('p', {class:'err', role:'alert'});
+  const card = h('div', {class:'paper lostcard'}, h('h3', {}, 'LOST'), h('p', {class:'sub'}, 'Something you imagined, or heard about, that never got built.'),
+    field('What was the idea?', lostDraft.a, x => lostDraft.a = x, {rows:3}),
+    field('What happened to it?', lostDraft.b, x => lostDraft.b = x),
+    field('What would it have needed?', lostDraft.c, x => lostDraft.c = x),
+    field('Whose idea was it, and who decided?', lostDraft.d, x => lostDraft.d = x),
+    err,
+    h('div', {class:'actions'}, h('button', {class:'btn', type:'button', onclick:() => {
+      if (!lostDraft.a.trim()) { err.textContent = 'Tell us what the idea was first.'; return; }
+      S.box.lost.push({id:uid(), t:Date.now(), a:lostDraft.a, b:lostDraft.b, c:lostDraft.c, d:lostDraft.d});
+      if (!(r.lost || '').trim()) r.lost = lostDraft.a;
+      r.lostLeft = true; lostDraft.a = lostDraft.b = lostDraft.c = lostDraft.d = ''; save(); render(); toast('Left in the box.');
+    }}, 'Leave it in the box')));
+  const prev = S.box.lost.length ? h('div', {class:'layers'}, h('h3', {style:'font-size:1.2rem'}, 'Lost ideas in the box'), h('p', {class:'hint'}, 'Left on this device, newest first.'),
+    [...S.box.lost].reverse().map(x => h('div', {class:'layer'}, h('time', {}, fmtDate(x.t)), h('p', {}, x.a), x.b ? h('p', {class:'muted'}, 'What happened: ' + x.b) : null, x.c ? h('p', {class:'muted'}, 'What it needed: ' + x.c) : null, x.d ? h('p', {class:'muted'}, 'Whose / who decided: ' + x.d) : null,
+      h('button', {class:'btn ghost sm', type:'button', onclick:async () => { if (await askConfirm('Remove this lost idea?', 'Remove')) { S.box.lost = S.box.lost.filter(y => y.id !== x.id); save(); render(); } }}, 'Remove')))) : null;
+  return h('section', {class:'station'}, h('div', {class:'sthead'}, h('p', {class:'eyebrow'}, 'Step 7 \u00b7 Optional'), h('h2', {id:'st-h', tabindex:'-1'}, 'Add a lost idea'),
+      h('p', {class:'lede'}, 'The blank LOST card. If you have an idea of your own that got lost, leave it in the box.')),
+    h('div', {class:'panel', style:'max-width:560px'}, card, prev, h('div', {class:'actions'}, nextBtn('Next: your Finder\u2019s Log', 'log'))));
+}
+
+/* ---- Log ---- */
+function stLog() {
+  const r = R(), idea = ideaById(r.ideaId), ps = promptsOf(r), ws = wildsOf(r);
+  const front = h('div', {class:'paper'}, h('h3', {style:'font-size:2rem'}, 'Finder\u2019s Log'),
+    line('Name or initials:', r.name, x => r.name = x),
+    h('label', {class:'f'}, 'THE IDEA I DREW'), h('p', {style:'margin:2px 0 0;border-bottom:1px solid rgba(33,30,27,.5)'}, 'Card: ' + (idea ? idea.title : '\u2014')),
+    h('label', {class:'f'}, 'THE PROMPT I DREW'),
+    ps.length ? ps.map(d => h('div', {style:'margin-bottom:6px'}, h('p', {style:'margin:2px 0 0'}, h('b', {}, CATS[d.cat].name + ': '), CATS[d.cat].cards[d.n].q),
+        field('MY ANSWER', d.answer, x => d.answer = x, {rows:3}))) : h('p', {class:'muted', style:'color:#6a6058'}, 'No prompt drawn yet. ', h('button', {class:'link', type:'button', style:'color:#8a4b22', onclick:() => go('prompt')}, 'Draw one')),
+    h('label', {class:'f'}, 'WILD CARD?  ', h('span', {style:'font-weight:400'}, ws.length ? 'yes' : 'no')),
+    ws.map(d => h('div', {}, h('p', {style:'margin:2px 0 0'}, CATS.wild.cards[d.n].q), field('What did I do?', d.answer, x => d.answer = x, {rows:2}))));
+  const back = h('div', {class:'paper'}, h('h3', {style:'font-size:2rem'}, 'Finder\u2019s Log'),
+    field('AN IDEA (or a piece of one) I want to keep:', r.keep, x => r.keep = x, {rows:2}),
+    field('A LESSON about what makes ideas possible:', r.lesson, x => r.lesson = x, {rows:3}),
+    field('WHO would I need on my side?', r.who, x => r.who = x, {rows:1}),
+    field('WHAT IS THE FIRST SMALL STEP I COULD TAKE?', r.step, x => r.step = x, {rows:2}),
+    h('label', {class:'f'}, 'KINDS OF THINKING I\u2019VE TRIED'),
+    h('div', {}, KINDS.map(([k, n]) => h('label', {class:'cb'}, h('input', {type:'checkbox', checked:kindChecked(r, k) ? true : null, onchange:e => { r.kindsOverride[k] = e.target.checked; save(); }}), n))),
+    field('An idea of my own that got lost <i>(optional)</i>:', r.lost, x => r.lost = x, {rows:3}));
+  const seg = h('div', {class:'seg', role:'group', 'aria-label':'Side of the log'},
+    h('button', {type:'button', 'aria-pressed':String(ui.logSide === 'front'), onclick:() => { ui.logSide = 'front'; render(); }}, 'Front'),
+    h('button', {type:'button', 'aria-pressed':String(ui.logSide === 'back'), onclick:() => { ui.logSide = 'back'; render(); }}, 'Back: what I\u2019m taking'));
+  const take = h('div', {class:'take'}, h('h3', {}, 'Take your log. Leave the cards.'),
+    h('p', {class:'muted', style:'margin:0'}, 'Your log goes home with you. Your V2 and any lost idea stay in the box.'),
+    h('div', {class:'row'}, h('button', {class:'btn', type:'button', onclick:() => downloadText(r)}, 'Download as text'),
+      h('button', {class:'btn ghost', type:'button', onclick:() => printLog(r)}, 'Print or save as PDF'),
+      h('button', {class:'btn ghost', type:'button', onclick:() => copyText(logText(r), 'Copied your log.')}, 'Copy')),
+    h('div', {class:'row'}, h('button', {class:'btn ghost', type:'button', onclick:async () => {
+      if (await askConfirm('Return the cards to the box and start a new round? This log is saved under My logs.', 'Return the cards')) {
+        archiveRound(); ui.tab = 'idea'; render(true); window.scrollTo({top:0}); toast('Cards returned. If found, please pass it on.');
+      } }}, 'Return the cards and start a new round'),
+      h('button', {class:'btn ghost', type:'button', onclick:async () => {
+        const url = location.href.split('#')[0];
+        if (navigator.share) { try { await navigator.share({title:'Ideas Lost & Found', text:'A box of education ideas that never quite arrived as dreamed.', url}); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+        copyText(url, 'Link copied. Pass it on.');
+      }}, 'Pass it on')));
+  return h('section', {class:'station'}, h('div', {class:'sthead'}, h('p', {class:'eyebrow'}, 'Steps 2, 8 and 9'), h('h2', {id:'st-h', tabindex:'-1'}, 'Your Finder\u2019s Log'),
+      h('p', {class:'lede'}, 'Everything you wrote is gathered here. Flip it over to write what you\u2019re taking with you.')),
+    h('div', {class:'logwrap'}, seg, ui.logSide === 'front' ? front : back,
+      h('div', {class:'row', style:'margin-top:14px'}, ui.logSide === 'front'
+        ? h('button', {class:'btn', type:'button', onclick:() => { ui.logSide = 'back'; render(); window.scrollTo({top:0}); }}, 'Flip it over \u2192')
+        : h('button', {class:'btn ghost', type:'button', onclick:() => { ui.logSide = 'front'; render(); window.scrollTo({top:0}); }}, '\u2190 Front'))),
+    take);
+}
+const STATIONS = {idea:stIdea, prompt:stPrompt, wild:stWild, v2:stV2, lost:stLost, log:stLog};
+
+/* ================= dialogs ================= */
+function openDlg(id) { const d = $(id); if (!d.open) d.showModal(); }
+document.addEventListener('click', e => { const c = e.target.closest('[data-close]'); if (c) c.closest('dialog').close(); });
+$$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+
+function fillHow() {
+  $('#howText').innerHTML = howHTML(); $('#howText2').innerHTML = howHTML();
+}
+function openLid() {
+  const b = $('#lidBody');
+  b.replaceChildren(
+    h('p', {}, 'Every diary in this box is reconstructed from interviews, archives, and public records. These are the sources behind each card.'),
+    CONFIG.sources.map(s => [h('h3', {}, s.idea), h('ul', {class:'src'}, s.items.map(i => h('li', {html:i})))]),
+    h('h3', {}, 'About'), h('p', {}, CONFIG.about), h('p', {class:'muted'}, CONFIG.credit),
+    h('h3', {}, 'Your writing'), h('p', {}, 'What you write stays in this browser unless you choose to share it. Clearing your browser data clears the box.'),
+    h('h3', {}, 'Prefer paper?'), h('button', {class:'btn ghost sm', type:'button', onclick:printPaperLog}, 'Print a blank Finder\u2019s Log'));
+  openDlg('#dlgLid');
+}
+function openLogs() {
+  const b = $('#logsBody');
+  if (!S.logs.length) b.replaceChildren(h('p', {}, 'No saved logs yet. When you return the cards to the box, your log is saved here.'));
+  else b.replaceChildren(S.logs.map(r => { const idea = ideaById(r.ideaId);
+    return h('details', {class:'logitem'}, h('summary', {}, (idea ? idea.title : 'No idea drawn') + ' \u2014 ' + fmtDate(r.started)),
+      h('pre', {}, logText(r)),
+      h('div', {class:'row'}, h('button', {class:'btn ghost sm', type:'button', onclick:() => downloadText(r)}, 'Download'),
+        h('button', {class:'btn ghost sm', type:'button', onclick:() => { $('#dlgLogs').close(); printLog(r); }}, 'Print'),
+        h('button', {class:'btn ghost sm', type:'button', onclick:async () => { if (await askConfirm('Delete this saved log?', 'Delete')) { S.logs = S.logs.filter(x => x.id !== r.id); save(); openLogs(); } }}, 'Delete'))); }));
+  openDlg('#dlgLogs');
+}
+$('#mHow').onclick = () => openDlg('#dlgHow');
+$('#mLid').onclick = openLid;
+$('#mLogs').onclick = openLogs;
+
+/* ================= boot ================= */
+function show(id) { ['cover', 'howScreen', 'game'].forEach(x => $('#' + x).hidden = x !== id); window.scrollTo({top:0}); }
+fillHow();
+$('#coverCard').append(flipCard({front:IMG(1), back:IMG(2), altF:'Ideas Lost and Found. A box of education ideas that never quite arrived as dreamed. Every idea starts out bigger than it ends up. If found, please read, wonder, and pass it on.',
+  altB:'Back of the cover card: copyright 2026 Sandeshi Bandaranayake, all rights reserved.', extraClass:'cover-card'}));
+$('#howCard').append(flipCard({front:IMG(3), back:IMG(4), altF:'Instruction card, front: how to use this box, nine steps.', altB:'Instruction card, back: a note on the voices.', extraClass:'cover-card'}));
+$('#howCard2').append(flipCard({front:IMG(3), back:IMG(4), altF:'Instruction card, front: how to use this box, nine steps.', altB:'Instruction card, back: a note on the voices.', extraClass:'cover-card'}));
+$('#openBox').onclick = () => { if (S.seenHow) { show('game'); render(true); } else show('howScreen'); };
+$('#startPlay').onclick = () => { S.seenHow = true; save(); show('game'); render(true); };
+window.addEventListener('beforeunload', () => { try { if (storageOK) localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} });
+})();
+</script>
+</body>
+</html>
